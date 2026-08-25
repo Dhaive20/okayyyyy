@@ -1,19 +1,17 @@
-document.addEventListener("DOMContentLoaded", function() {
-    const colorBox = document.getElementById("color-box");
-    const changeColorBtn = document.getElementById("change-color-btn");
 
-    function getRandomColor() {
-        const letters = "0123456789ABCDEF";
-        let color = "#";
+// Select the theme toggle button
+const themeToggle = document.getElementById("themeToggle");
 
-        for (let i = 0; i < 6; i++) {
-            color += letters[Math.floor(Math.random() * 16)];
-        }
+// Add click event
+themeToggle.addEventListener("click", function () {
 
-        return color;
+    // Toggle dark mode
+    document.body.classList.toggle("dark-mode");
+
+    // Change button text
+    if (document.body.classList.contains("dark-mode")) {
+        themeToggle.textContent = "☀️ Light Mode";
+    } else {
+        themeToggle.textContent = "🌙 Dark Mode";
     }
-
-    changeColorBtn.addEventListener("click", function() {
-        colorBox.style.backgroundColor = getRandomColor();
-    });
 });
